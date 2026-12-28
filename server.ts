@@ -55,7 +55,7 @@ import { runTelemetryAgent } from './server/agent/telemetryAgent';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = Number(process.env.PORT || 3000);
+const PORT = Number(process.env.PORT) || 3000;
 const VALID_DOMAINS = new Set<OperationalDomain>([
   'drone',
   'agriculture_rtk',
@@ -917,8 +917,9 @@ async function createServer() {
     }
   });
 
-  if (process.env.NODE_ENV === 'production') {
-    const distDir = path.resolve(__dirname, 'dist');
+  const isBundledServer = path.basename(__dirname) === 'dist';
+  if (process.env.NODE_ENV === 'production' || isBundledServer) {
+    const distDir = isBundledServer ? __dirname : path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
