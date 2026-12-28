@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+    --font-display: 'Syne', 'IBM Plex Sans Arabic', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    background-color: #090807;
+    color: #F5EFE6;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #090807;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% -12%, rgba(217, 119, 6, 0.14), transparent 70%),
+      radial-gradient(circle at 85% 22%, rgba(180, 83, 9, 0.06), transparent 45%),
+      radial-gradient(circle at 12% 72%, rgba(153, 27, 27, 0.05), transparent 45%);
+    color: #F5EFE6;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+/* Subtle warm obsidian deep-space starfield grain (zero blue) */
+.solar-starfield {
+  background-image:
+    radial-gradient(1px 1px at 14% 24%, rgba(254, 243, 199, 0.35), transparent),
+    radial-gradient(1px 1px at 32% 68%, rgba(245, 239, 230, 0.25), transparent),
+    radial-gradient(1.2px 1.2px at 56% 18%, rgba(251, 191, 36, 0.38), transparent),
+    radial-gradient(1px 1px at 74% 42%, rgba(245, 239, 230, 0.22), transparent),
+    radial-gradient(1.5px 1.5px at 88% 78%, rgba(253, 230, 138, 0.3), transparent),
+    radial-gradient(1px 1px at 22% 84%, rgba(245, 239, 230, 0.2), transparent),
+    radial-gradient(1px 1px at 66% 86%, rgba(251, 146, 60, 0.25), transparent);
+  background-size: 100% 100%;
+}
+
+/* Layered Obsidian Architecture: Layer 1 Structural Panel & Layer 2 Elevated Interactive Overlay */
+.observatory-panel {
+  background: linear-gradient(180deg, #151210 0%, #110F0D 100%);
+  border: 1px solid #2A231C;
+  box-shadow: inset 0 1px 0 rgba(251, 191, 36, 0.06);
+}
+
+.observatory-elevated {
+  background: linear-gradient(180deg, #1B1713 0%, #14110E 100%);
+  border: 1px solid #3C3023;
+  box-shadow:
+    inset 0 1px 0 rgba(251, 191, 36, 0.1),
+    0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes solar-wind-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-solar-wind {
+  animation: solar-wind-flow 2.8s linear infinite;
+}
+
+.animate-solar-wind-fast {
+  animation: solar-wind-flow 1.2s linear infinite;
+}
+
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-enter {
+  animation: view-enter 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Calibrated Solar Amber Range Slider */
+input[type='range'].solar-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #241E18;
+  outline: none;
+}
+
+input[type='range'].solar-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #F59E0B;
+  border: 2px solid #090807;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease;
+}
+
+input[type='range'].solar-slider::-webkit-slider-thumb:hover {
+  background: #FBBF24;
+  transform: scale(1.1);
+}
+
+input[type='range'].solar-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #F59E0B;
+  border: 2px solid #090807;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28);
+  cursor: pointer;
+}
+
+/* Custom warm bronze scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0B0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2E2720;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4A3D31;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Zero-Bloat Archival Print-to-PDF Stylesheet */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #111827 !important;
+    min-height: auto !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #compliance-pdf-printable,
+  #compliance-pdf-printable * {
+    visibility: visible;
+  }
+
+  #compliance-pdf-printable {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
