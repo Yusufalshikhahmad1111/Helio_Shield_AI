@@ -272,6 +272,13 @@ HelioShield AI relies on the following public scientific data sources, AI APIs, 
 - **RTK Drift & Historical Replay:** RTK-GNSS drift ranges displayed in risk matrices are illustrative order-of-magnitude guides calibrated against historical events (including the explicitly labeled *May 2024 G5 Superstorm Replay*), not guaranteed engineering error bounds.
 - **Advisory Only:** HelioShield AI provides situational decision support only. Always verify official aviation NOTAMs, local flight regulations, GNSS receiver diagnostics, and authoritative NOAA SWPC / regional advisories prior to conducting field operations.
 
+## Third-Party Components & Disclosure
+Built during the Zyrelyx Global AI Hackathon submission window (ending December 31, 2026). External services, models, and open-source tools used:
+- **Public Data APIs:** NOAA Space Weather Prediction Center (SWPC), NASA CCMC DONKI, and Open-Meteo Weather & Geocoding APIs.
+- **Pre-Trained AI Model:** Google Gemini API (`@google/genai`) used strictly for constrained mission briefing synthesis (with deterministic fallback).
+- **Open-Source Frameworks & Tooling:** TypeScript, React, Vite, Node.js, Bun, esbuild, Docker, and Lucide Icons.
+- **Development & Hosting:** Prototyped with Google AI Studio and deployed on Google Cloud Run.
+- **Creative Assets:** Demo video thumbnail generated with AI assistance (if used).
 ---
 
 ## License
